@@ -11,7 +11,7 @@
   #stage{position:fixed;inset:0;overflow:hidden;}
   .w{position:absolute;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:none;
      transform:translate(-50%,-50%) scale(.2) rotate(var(--r,0deg));opacity:0;
-     transition:transform .35s ease-out,opacity .35s ease-out;}
+     transition:transform .2s ease-out,opacity .2s ease-out;}
   .w.in{transform:translate(-50%,-50%) scale(1) rotate(var(--r,0deg));opacity:1;}
   .w.out{transform:translate(-50%,-50%) scale(.6) rotate(var(--r,0deg));opacity:0;}
   .main{z-index:5;}
@@ -65,11 +65,11 @@
     // once the screen is full, retire the oldest so it keeps going
     if(live.length>slots.length+6){
       var old=live.shift(); old.classList.remove('in'); old.classList.add('out');
-      setTimeout(function(){old.remove();},400);
+      setTimeout(function(){old.remove();},250);
     }
-    setTimeout(tick,Math.max(70,480-n*18));
+    setTimeout(tick,Math.max(22,170-n*9));
   }
-  setTimeout(tick,900);
+  setTimeout(tick,350);
 })();
 </script>
 </body>
